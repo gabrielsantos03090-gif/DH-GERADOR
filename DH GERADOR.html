@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="pt-BR"><head><base href="https://empirexits.online/login.php">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Login - EmpireXits</title>
+<!-- RESELLER_SUBSCRIPTION_NEW_ACCOUNT_FREE_ACCESS_V2 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--purple:#a855f7;--purple2:#7e22ce}
+body{min-height:100vh;background:#050505;color:#fff;font-family:Inter,Arial,sans-serif}
+.shell{min-height:100vh;padding:28px 14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at top left,rgba(168,85,247,.18),transparent 34%),radial-gradient(circle at 80% 0%,rgba(192,132,252,.08),transparent 24%),linear-gradient(180deg,#090909,#050505)}
+.card{width:100%;max-width:430px;border:1px solid rgba(255,255,255,.08);border-radius:30px;background:radial-gradient(circle at top right,rgba(168,85,247,.10),transparent 30%),linear-gradient(180deg,#111,#080808);box-shadow:0 22px 60px rgba(0,0,0,.45);padding:22px}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo-icon{width:50px;height:50px;border-radius:16px;background:#090909;border:1px solid rgba(168,85,247,.35);display:grid;place-items:center;box-shadow:0 14px 35px rgba(168,85,247,.22);overflow:hidden;flex-shrink:0}
+.logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-icon i{font-size:24px;color:#c084fc}
+.logo strong{font-size:20px;font-weight:900;letter-spacing:.4px}
+.logo span{display:block;color:#777;font-size:12px;margin-top:3px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;background:#080808;border:1px solid #1d1d1d;border-radius:16px;padding:5px}
+.tab{height:42px;border:0;border-radius:12px;background:transparent;color:#777;font-weight:900;cursor:pointer}
+.tab.active{background:linear-gradient(135deg,rgba(126,34,206,.20),rgba(168,85,247,.20));color:#fff;border:1px solid rgba(168,85,247,.26)}
+.form{display:none}.form.active{display:block}
+.field{margin-bottom:12px}
+.field label{display:block;color:#737373;font-size:12px;font-weight:900;margin-bottom:7px}
+.input{height:54px;border:1px solid #242424;border-radius:15px;background:#0b0b0b;display:flex;align-items:center;padding:0 14px;gap:10px;transition:.18s}
+.input:focus-within{border-color:rgba(168,85,247,.65);box-shadow:0 0 0 3px rgba(168,85,247,.10)}
+.input i{color:#8b5cf6;font-size:18px}
+.input input{width:100%;background:transparent;border:0;outline:0;color:#fff;font-weight:800;font-size:15px}
+.input input::placeholder{color:#444}
+.btn{width:100%;height:54px;border:1px solid rgba(168,85,247,.42);border-radius:15px;background:linear-gradient(135deg,#7e22ce,#a855f7);color:#fff;font-size:15px;font-weight:900;cursor:pointer;margin-top:8px;box-shadow:0 14px 30px rgba(168,85,247,.15)}
+.btn.secondary{background:#111;border-color:#292929;box-shadow:none}
+.alert{padding:13px 14px;border-radius:15px;margin-bottom:14px;font-size:13px;line-height:1.45}
+.alert.error{background:#260909;border:1px solid #551515;color:#ff8b8b}
+.alert.ok{background:#071b0d;border:1px solid #19582d;color:#86efac}
+.hint{margin-top:16px;color:#666;font-size:12px;line-height:1.5;text-align:center}
+.resend-box{margin-top:12px;border:1px solid rgba(168,85,247,.18);background:rgba(168,85,247,.06);border-radius:16px;padding:12px}
+</style>
+</head>
+<body>
+<div class="shell">
+    <div class="card">
+        <div class="logo">
+            <div class="logo-icon">
+                                    <img src="https://empirexits.online/empirexits-logo.png" alt="EmpireXits">
+                            </div>
+            <div>
+                <strong>EmpireXits</strong>
+                <span>Área dos revendedores</span>
+            </div>
+        </div>
+
+                
+        
+        <div class="tabs">
+            <button class="tab active" type="button" onclick="showTab('login', this)">Entrar</button>
+            <button class="tab" type="button" onclick="showTab('register', this)">Criar conta</button>
+        </div>
+
+        <form class="form active" id="form-login" method="post">
+            <input type="hidden" name="action" value="login">
+            <div class="field">
+                <label>E-mail</label>
+                <div class="input"><i class="ti ti-mail"></i><input type="email" name="email" placeholder="seu@email.com" required=""></div>
+            </div>
+            <div class="field">
+                <label>Senha</label>
+                <div class="input"><i class="ti ti-lock"></i><input type="password" name="password" placeholder="Sua senha" required=""></div>
+            </div>
+            <button class="btn" type="submit">Acessar painel</button>
+        </form>
+
+        <form class="form" id="form-register" method="post">
+            <input type="hidden" name="action" value="register">
+            <div class="field">
+                <label>Nome</label>
+                <div class="input"><i class="ti ti-user"></i><input type="text" name="name" placeholder="Seu nome" required=""></div>
+            </div>
+            <div class="field">
+                <label>E-mail</label>
+                <div class="input"><i class="ti ti-mail"></i><input type="email" name="email" placeholder="seu@email.com" required=""></div>
+            </div>
+            <div class="field">
+                <label>Senha</label>
+                <div class="input"><i class="ti ti-lock"></i><input type="password" name="password" placeholder="Mínimo 6 caracteres" required=""></div>
+            </div>
+            <button class="btn" type="submit">Criar conta grátis</button>
+        </form>
+
+        <p class="hint">Depois de criar a conta, confirme seu e-mail para acessar o painel.</p>
+    </div>
+</div>
+
+<script>
+function showTab(type, btn){
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.form').forEach(f => f.classList.remove('active'));
+    document.getElementById('form-' + type).classList.add('active');
+}
+</script>
+
+
+
+<!-- Stars · mode=fast · https://empirexits.online/login.php · 2026-08-30T02:12:12.124Z -->
+</body></html>
